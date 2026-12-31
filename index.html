@@ -1,0 +1,640 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0E1116">
+<title>مساعد التصميمات — NEXVORA</title>
+<style>
+:root{
+  --ink:#0E1116; --line:#E4DFD6; --paper:#F7F5F1; --card:#FFFFFF;
+  --gold:#B8893F; --gold2:#D9B26A; --muted:#6B6459;
+  --r:16px; --shadow:0 1px 2px rgba(14,17,22,.06), 0 8px 24px rgba(14,17,22,.06);
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;height:100%}
+body{
+  background:var(--paper); color:var(--ink);
+  font-family:"Noto Kufi Arabic","Cairo","Segoe UI",Tahoma,system-ui,sans-serif;
+  font-size:16px; line-height:1.7; -webkit-font-smoothing:antialiased;
+  display:flex; flex-direction:column;
+}
+header.top{position:sticky;top:0;z-index:20;background:rgba(247,245,241,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.hrow{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 16px;max-width:860px;margin:0 auto}
+.brand{display:flex;align-items:center;gap:9px;font-weight:700}
+.mark{width:32px;height:32px;border-radius:9px;background:linear-gradient(140deg,var(--ink),#2A323D);display:grid;place-items:center;color:var(--gold2);font-weight:800;font-size:14px}
+.brand small{display:block;font-weight:400;font-size:11px;color:var(--muted)}
+.ghost{background:transparent;border:1px solid var(--line);color:var(--ink);border-radius:999px;padding:7px 13px;font:inherit;font-size:12.5px;cursor:pointer}
+.ghost:hover{border-color:var(--gold)}
+main{flex:1;width:100%;max-width:860px;margin:0 auto;padding:0 14px 10px}
+.thread{padding:18px 0 8px;display:flex;flex-direction:column;gap:14px}
+.msg{display:flex;gap:9px;align-items:flex-start;max-width:100%}
+.msg .av{width:28px;height:28px;border-radius:9px;flex:0 0 auto;display:grid;place-items:center;font-size:12px;font-weight:800}
+.msg.ai .av{background:linear-gradient(140deg,var(--ink),#2A323D);color:var(--gold2)}
+.msg.me{justify-content:flex-end}
+.msg.me .av{display:none}
+.bub{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;box-shadow:var(--shadow);max-width:min(100%,620px);white-space:pre-wrap;word-wrap:break-word}
+.msg.me .bub{background:#FBF3E3;border-color:#EADFC8}
+.bub b{font-weight:700}
+.hero{padding:26px 4px 4px}
+h1{font-size:clamp(22px,4.6vw,30px);line-height:1.4;margin:0 0 8px}
+.lead{color:var(--muted);font-size:15px;margin:0 0 14px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 2px}
+.chip{border:1px solid var(--line);background:#FCFBF8;border-radius:999px;padding:8px 13px;font-size:13px;cursor:pointer}
+.chip:hover{border-color:var(--gold);background:#FBF6EC}
+.composer{position:sticky;bottom:0;background:linear-gradient(180deg,rgba(247,245,241,0),var(--paper) 26%);padding:10px 0 12px;margin-top:auto}
+.box{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:8px 10px}
+.box textarea{width:100%;border:0;outline:none;resize:none;font:inherit;background:transparent;padding:8px 4px;max-height:130px;min-height:26px}
+.row{display:flex;align-items:center;gap:8px}
+.row.end{justify-content:flex-end}
+.icon{width:38px;height:38px;border-radius:12px;border:1px solid var(--line);background:#FCFBF8;display:grid;place-items:center;cursor:pointer;font-size:16px;flex:0 0 auto}
+.icon:hover{border-color:var(--gold)}
+.send{background:linear-gradient(140deg,var(--gold),var(--gold2));color:#1B1408;border:0;border-radius:12px;width:44px;height:40px;font-size:17px;cursor:pointer;display:grid;place-items:center}
+.send:disabled{opacity:.45;cursor:not-allowed}
+.hint{font-size:11.5px;color:var(--muted);text-align:center;padding:6px 0 0}
+.thumb{max-width:160px;border-radius:10px;border:1px solid var(--line);display:block;margin-top:6px}
+/* brief card */
+.bcard{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);overflow:hidden;max-width:min(100%,640px)}
+.bhead{padding:14px 16px;border-bottom:1px solid var(--line);background:#FCFBF8}
+.bhead .t{font-weight:700;font-size:16px}
+.bhead .s{font-size:12.5px;color:var(--muted);margin-top:2px}
+.bbody{padding:14px 16px}
+.bbody.clip{max-height:430px;overflow:hidden;position:relative}
+.bbody.clip:after{content:"";position:absolute;inset:auto 0 0 0;height:70px;background:linear-gradient(180deg,rgba(255,255,255,0),#fff)}
+.bsec{margin:0 0 16px}
+.bsec:last-child{margin-bottom:0}
+.bsec h4{margin:0 0 6px;font-size:13.5px;color:#7A5A1E;letter-spacing:.02em}
+.kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px}
+.kv div{background:#FCFBF8;border:1px solid var(--line);border-radius:10px;padding:8px 10px}
+.kv b{display:block;font-size:11px;color:var(--muted);font-weight:600}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th,td{text-align:right;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:11.5px;color:var(--muted);font-weight:600}
+tr:last-child td{border-bottom:0}
+ul.clean{margin:6px 0 0;padding-inline-start:18px}
+ul.clean li{margin:4px 0;font-size:14px}
+.bfoot{display:flex;gap:8px;flex-wrap:wrap;padding:12px 16px;border-top:1px solid var(--line);background:#FCFBF8}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:10px;padding:9px 14px;font:inherit;font-size:13px;font-weight:600;cursor:pointer}
+.btn.gold{background:linear-gradient(140deg,var(--gold),var(--gold2));border:0;color:#1B1408}
+/* form panel */
+.panel{position:fixed;inset:0;z-index:40;background:var(--paper);display:flex;flex-direction:column}
+.phead{display:flex;align-items:center;justify-content:space-between;padding:12px 16px;border-bottom:1px solid var(--line);background:rgba(247,245,241,.95)}
+.pbody{flex:1;overflow:auto;padding:16px;max-width:760px;margin:0 auto;width:100%}
+.opts{display:grid;gap:8px;margin-top:10px}
+.opt{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:11px;padding:11px 13px;cursor:pointer;background:#FCFBF8;font-size:14.5px}
+.opt:hover{border-color:var(--gold);background:#FBF6EC}
+.opt.sel{border-color:var(--gold);background:#FBF3E3}
+.opt .tick{width:18px;height:18px;border-radius:50%;border:1.5px solid #CFC7B8;display:grid;place-items:center;font-size:11px;color:transparent}
+.opt.sel .tick{background:var(--gold);border-color:var(--gold);color:#fff}
+input[type=number],input[type=text],textarea{width:100%;font:inherit;padding:11px 13px;border:1px solid var(--line);border-radius:11px;background:#FCFBF8;color:var(--ink)}
+input:focus,textarea:focus{outline:none;border-color:var(--gold);background:#fff}
+.prog{height:5px;background:#EDE8DF;border-radius:99px;overflow:hidden;margin:0 0 14px}
+.prog i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),var(--gold2));width:0;transition:width .2s}
+.hidden{display:none !important}
+@media (max-width:560px){ .bub{padding:11px 12px} .bbody{padding:12px} }
+@media print{
+  header.top,.composer,.bfoot,.ghost,.chip,.hint{display:none !important}
+  body{background:#fff;display:block}
+  .thread{gap:0}
+  .msg .av{display:none}
+  .bub{box-shadow:none;border:0;padding:0}
+  .bcard{box-shadow:none;border:0;max-width:none}
+  .bbody.clip{max-height:none}
+  .bbody.clip:after{display:none}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="hrow">
+    <div class="brand"><div class="mark">N</div><div>NEXVORA<small>مساعد التصميمات</small></div></div>
+    <div class="row">
+      <button class="ghost" id="openform">عندي كل الإجابات</button>
+      <button class="ghost" id="reset">جديد</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="thread" id="thread">
+    <div class="hero" id="hero">
+      <h1>قوللي عايز تصمم إيه</h1>
+      <p class="lead">اكتب طلبك بالعربي زي ما بتحكي لحد، ارفع المخطط لو موجود، وأنا هسألك سؤال أو اتنين ناقصين وأطلعلك بريف تصميم كامل.</p>
+      <div class="chips">
+        <div class="chip">صالون حلاقة ٢٠٠ متر، فاخر، ميزانية مليون</div>
+        <div class="chip">كافيه صغير ٨٠ متر ستايل صناعي</div>
+        <div class="chip">عيادة أسنان ١٢٠ متر، عايزة تبقى هادية ونضيفة</div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<div class="composer">
+  <div style="max-width:860px;margin:0 auto;padding:0 14px">
+    <div class="box">
+      <textarea id="inp" rows="1" placeholder="اكتب طلبك…"></textarea>
+      <div class="row" style="margin-top:2px">
+        <button class="icon" id="attach" title="ارفع مخطط أو صورة" aria-label="ارفع مخطط"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
+        <input type="file" id="file" accept="image/*" class="hidden">
+        <div style="flex:1"></div>
+        <button class="send" id="send" title="ابعت">↑</button>
+      </div>
+    </div>
+    <div class="hint" id="hint">المحرك المحلي شغال — لما مفتاح جيميني يتحط، الردود تبقى أذكى بنفس الشكل.</div>
+  </div>
+</div>
+
+<!-- form panel -->
+<div class="panel hidden" id="panel">
+  <div class="phead">
+    <b style="font-size:14px">كل الإجابات مرة واحدة</b>
+    <button class="ghost" id="closeform">إلغاء</button>
+  </div>
+  <div class="pbody">
+    <div class="prog"><i id="pbar"></i></div>
+    <div id="pstep"></div>
+    <div class="row end" style="margin-top:16px">
+      <button class="btn" id="pback">رجوع</button>
+      <button class="btn gold" id="pnext">التالي</button>
+    </div>
+  </div>
+</div>
+
+<script src="plan.js"></script>
+<script>
+/* ============ state ============ */
+const S = { msgs:[], draft:{}, plan:null, ai:false, busy:false, brief:null };
+const $ = s => document.querySelector(s);
+const esc = s => String(s==null?'':s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const arn = n => new Intl.NumberFormat('ar-EG').format(n);
+const AR_DIGITS = {'٠':'0','١':'1','٢':'2','٣':'3','٤':'4','٥':'5','٦':'6','٧':'7','٨':'8','٩':'9'};
+const norm = t => String(t||'').replace(/[٠-٩]/g, d => AR_DIGITS[d]);
+
+/* ============ presets (same engine as before) ============ */
+const PROGRAMS = {
+ 'صالون حلاقة':[['الصالة الرئيسية',.42,'صف كراسي الحلاقة والمرايات والوحدات، ممر حر لا يقل عن ١٠٠ سم'],['الاستقبال',.07,'كاونتر واصل مع المدخل ونقطة دفع'],['منطقة الانتظار',.10,'كراسي انتظار قصاد صف الخدمة'],['وحدات الغسيل',.07,'قريبة من الصالة مع تصريف صحي'],['غرفة VIP',.09,'كرسي أو اتنين بعزل بصري وصوتي'],['مخزن',.05,'مستلزمات التشغيل، جاف ومغلق'],['دورة مياه',.04,'للعملاء قريب من الانتظار'],['ممرات ومدخل',.16,'عرض كافٍ للحركة']],
+ 'كافيه':[['صالة الجلوس',.44,'طاولات فردي وثنائي ومجموعات'],['البار',.12,'واجهة بار ومعدات تحضير'],['المطبخ/التحضير',.16,'منطقة جافة ومبللة منفصلة'],['الاستقبال والطلب',.06,'نقطة طلب أول المدخل'],['دورة مياه',.06,'حسب المساحة'],['مخزن',.07,'بضاعة جافة وتبريد'],['ممرات',.09,'مسار واضح']],
+ 'مطعم':[['صالة الطعام',.40,'ممرات خدمة لا تقل عن ٩٠ سم'],['المطبخ',.24,'تحضير وطهي وغسيل'],['البار',.08,'مشروبات وانتظار'],['دورة مياه',.08,'رجال ونساء'],['مخزن',.07,'بضاعة وتبريد'],['مدخل وانتظار',.05,'استقبال'],['ممرات خدمة',.08,'مسار مستقل للويتر']],
+ 'عيادة':[['الاستقبال',.09,'كاونتر وملفات'],['الانتظار',.14,'مقاعد بمسافات'],['غرف الكشف',.30,'غرفة لكل تخصص'],['التعقيم',.08,'منطقة مستقلة'],['دورة مياه',.06,'قريبة من الانتظار'],['مخزن',.08,'مستلزمات'],['ممرات',.25,'تمر ترولي وكرسي متحرك']],
+ 'محل تجاري':[['منطقة العرض',.54,'واجهات ومسارات بين الرفوف'],['الكاشير',.08,'عند المدخل'],['المخزن',.20,'استلام وتخزين'],['غرفة الموظفين',.07,'راحة قصيرة'],['دورة مياه',.05,'للموظفين'],['ممرات',.06,'مسار للكاشير']],
+ 'مكتب/شركة':[['الاستقبال',.08,'كاونتر وزوار'],['مساحة العمل',.48,'مكاتب مفتوحة أو مغلقة'],['قاعة اجتماعات',.14,'طاولة وشاشة'],['مطبخ/راحة',.07,'قهوة وتسخين'],['دورة مياه',.06,'رجال ونساء'],['مخزن/أرشيف',.05,'أرشيف'],['ممرات',.12,'حركة']],
+ 'شقة سكنية':[['الصالة',.30,'معيشة وطعام'],['المطبخ',.14,'بعيد عن غرف النوم'],['غرف النوم',.30,'رئيسية وأطفال'],['الحمامات',.10,'رئيسي وضيوف'],['مدخل وممرات',.16,'تخزين أحذية']],
+ 'حاجة تانية':[['المساحة الرئيسية',.55,'الفراغ الأساسي'],['الخدمات',.15,'حمامات ومخزن'],['الاستقبال/المدخل',.10,'نقطة الدخول'],['ممرات',.20,'حركة داخلية']]
+};
+const STYLES = {
+ 'عصري نضيف':{line:'خطوط نظيفة ومساحات مفتوحة.',floor:'رخام كبير أو بورسلين ٦٠×١٢٠',wall:'دهان مطفي مع جدار مميز واحد',ceiling:'جبس بسيط وإضاءة مخفية',accent:'نحاس أو أسود مطفي'},
+ 'فاخر مودرن':{line:'خامات غالية وأحجام كبيرة وتباين قوي.',floor:'رخام كبير بعروق متصلة',wall:'رخام أو ترافرتين بارتفاع الدور',ceiling:'جبس بمناسيب متعددة وخطوط نحاس',accent:'نحاس مصقول وبرونز ومرايات'},
+ 'كلاسيك':{line:'تفاصيل مشغولة وتماثل وتناسب ذهبي.',floor:'باركيه أو رخام صغير',wall:'بوية ديكورية وبراويز',ceiling:'كرانيش ونجفة مركزية',accent:'ذهبي وفضي ومقابض كلاسيك'},
+ 'صناعي':{line:'خامات خام ومكشوفة وتفاصيل معدنية.',floor:'خرسانة مصقولة',wall:'طوب أو خرسانة ظاهرة',ceiling:'أسقف مكشوفة أو دكتات',accent:'حديد أسود وخشب ولمبات فيلامنت'},
+ 'مينيمال':{line:'أقل عناصر ممكنة وخامات واحدة.',floor:'ميكروسمنت أو بورسلين مطفي',wall:'دهان مطفي بلون واحد',ceiling:'سقف مستوي بفتحات صغيرة',accent:'خشب فاتح أو أسود مطفي'},
+ 'خليجي/شرقي':{line:'أقواس ومشربيات ونقوش ودفء لوني.',floor:'رخام فاتح أو بلاط بنقش هندسي',wall:'مشربية نحاس أو جبس منقوش',ceiling:'جبس بأقواس وإضاءة دافية',accent:'نحاس ومحاريب إضاءة'},
+ 'كلاسيك مودرن فاخر':{line:'كلاسيك مودرن فاخر: خطوط نظيفة بلمسة كلاسيكية، وخامات غالية وألوان داكنة مع ذهبي.',floor:'رخام كبير بعروق متصلة، وباركيه في غرف VIP',wall:'رخام أو ترافرتين بارتفاع الدور مع براويز نحاس رفيعة',ceiling:'جبس بمناسيب متعددة وكرانيش خفيفة وإضاءة مخفية',accent:'نحاس مصقول، خشب أرو، ومرايات بإطار نحاس'},
+ 'مش متأكد':{line:'اتجاه محايد لحد ما نشوف أول لقطة.',floor:'بورسلين كبير محايد',wall:'دهان مطفي فاتح',ceiling:'جبس بسيط',accent:'تفاصيل معدنية خفيفة'}
+};
+const CCT = '٣٠٠٠K في مناطق الجلوس والخدمة، ٤٠٠٠K في مناطق العمل والكاشير';
+
+/* ============ free-text understanding ============ */
+const TYPE_KEYS = [['صالون حلاقة',/صالون|حلاق|باربر|كوافير/],['كافيه',/كافيه|كافي|قهوة|coffee/],['مطعم',/مطعم|restaurant/],['عيادة',/عيادة|عيادات|دكتور|clinic/],['محل تجاري',/محل|بوتيك|ستور|shop/],['مكتب/شركة',/مكتب|شركة|أوفيس|office/],['شقة سكنية',/شقة|سكن|بيت|منزل|apartment/]];
+const STYLE_KEYS = [['فاخر مودرن',/فاخر|لوكس|بريميوم|luxury/],['صناعي',/صناعي|industrial/],['كلاسيك',/كلاسيك|كلاسيكي/],['مينيمال',/مينيمال|بسيط|هاد[يى]/],['خليجي/شرقي',/خليجي|شرقي|عربي|مشربية/],['عصري نضيف',/عصري|مودرن|حديث|modern/]];
+function extract(text){
+  const t = norm(text); const out = {};
+  for(const [k,re] of TYPE_KEYS) if(re.test(t)){ out.type = k; break; }
+  for(const [k,re] of STYLE_KEYS) if(re.test(t)){ out.style = k; break; }
+  let m = t.match(/(\d{2,5})\s*(?:متر|م2|م٢|م\b|متر مربع)/); if(m) out.area = Number(m[1]);
+  if(!out.area){ m = t.match(/مساح\S*\s*(\d{2,5})/); if(m) out.area = Number(m[1]); }
+  if(/مليون/.test(t)){ m = t.match(/(\d+(?:\.\d+)?)\s*مليون/); out.budget = m ? `${m[1]} مليون` : 'أكتر من مليون'; }
+  else { m = t.match(/(\d{2,4})\s*(?:الف|ألف)/); if(m) out.budget = `${m[1]} ألف`; }
+  m = t.match(/(\d{1,3})\s*(?:كرسي|كراسي|محطة|محطات|جهاز|طاولة|طاولات)/); if(m) out.units = Number(m[1]);
+  if(/vip|في آي بي/i.test(t)) out.vip = true;
+  return out;
+}
+function parseRich(text){
+  const t = norm(text).replace(/٫/g,'.').replace(/[،؛]/g,' , ');
+  const out = {rooms:[], colors:[], extras:[]};
+  // explicit dimensions -> rooms
+  const segs = t.split(/\n|(?<!\d)\.(?!\d)|(?<=[0-9])\s*,\s*(?=[^0-9])/).map(x=>x.trim()).filter(Boolean);
+  const dimRe = /(\d+(?:\.\d+)?)\s*[×xX*]\s*(\d+(?:\.\d+)?)/;
+  const PAT = [
+    ['الصالة الرئيسية', /الصالة الرئيسية|صالة الحلاقة|صالة رئيسية|main hall/i],
+    ['VIP 1', /vip\s*1|vip\s*واحد|في آي بي ١/i],
+    ['VIP 2', /vip\s*2|vip\s*اتنين|في آي بي ٢/i],
+    ['منطقة الانتظار', /انتظار|waiting/i],
+    ['الاستقبال', /استقبال|reception/i],
+    ['المطبخ/البوفيه', /مطبخ|بوفيه|kitchen|buffet/i],
+    ['مخزن', /مخزن|storage/i],
+    ['الجاكوزي', /جاكوزي|jacuzzi/i],
+    ['الساونا', /ساونا|sauna/i],
+    ['غرفة المساج', /مساج|massage/i],
+    ['غرف تغيير الملابس', /تغيير|ملابس|changing/i],
+    ['دورة مياه', /حمام|دورة مياه|bath/i]
+  ];
+  for(const seg of segs){
+    const m = dimRe.exec(seg); if(!m) continue;
+    const w = Number(m[1]), d = Number(m[2]);
+    if(!(w>1 && d>1)) continue;
+    if(/vip/i.test(seg) && /غرفتين|اتنين|two|2 rooms/i.test(seg)){
+      out.rooms.push({name:'VIP 1', w, d, area: Math.round(w*d), note:'غرفة بعزل بصري وصوتي'});
+      out.rooms.push({name:'VIP 2', w, d, area: Math.round(w*d), note:'مطابقة للتوأ'});
+      continue;
+    }
+    let name = null;
+    for(const [n,re] of PAT){ if(re.test(seg)){ name = n; break; } }
+    if(!name) continue;
+    const dup = /غرفتين|اتنين|2 rooms|two/i.test(seg);
+    out.rooms.push({name, w, d, area: Math.round(w*d), note:''});
+    if(dup){ out.rooms.push({name: name.replace(/\d+$/, m2=>String(Number(m2)+1)), w, d, area: Math.round(w*d), note:'مطابقة للتوأ'}); }
+  }
+  // enrich notes from the full text
+  const txt = t;
+  for(const r of out.rooms){
+    if(/^VIP 1$/.test(r.name) && /حمام خاص/.test(txt)) r.note = 'كرسيين حلاقة كاملين بمحطاتهم + حمام خاص';
+    if(/^VIP 2$/.test(r.name) && /باديكير|شيزلونج|مساج كهربائي/.test(txt)) r.note = 'غرفة عناية: باديكير + كرسي مساج كهربائي + شيزلونج';
+    if(/انتظار/.test(r.name) && /بار/.test(txt)) r.note = 'البار جواها';
+  }
+  // counts
+  let m;
+  if((m = t.match(/(\d{1,3})\s*(?:كرسي|كراسي|chair)/))) out.units = Number(m[1]);
+  if((m = t.match(/(\d{1,2})\s*(?:غسيل|وحدة غسيل|wash)/))) out.wash = Number(m[1]);
+  if((m = t.match(/(\d{4})\s*k/i))) out.cct = String(m[1]).replace(/[0-9]/g,d=>'٠١٢٣٤٥٦٧٨٩'[d])+'K';
+  // colours
+  const COLORS = [['أسود',/أسود|اسود|black/i],['ذهبي',/ذهبي|gold/i],['رمادي',/رمادي|grey|gray/i],['بيج',/بيج|beige/i],['خشب',/خشب|wood/i],['أبيض',/أبيض|ابيض|white/i],['أخضر',/أخضر|اخضر|green/i],['نحاس',/نحاس|brass/i]];
+  for(const [n,re] of COLORS) if(re.test(t)) out.colors.push(n);
+  // extras mentioned without dimensions
+  const EX = [['الاستقبال',/استقبال/],['سبا',/سبا|spa/i],['مخزن',/مخزن/],['المطبخ/البوفيه',/مطبخ|بوفيه/]];
+  for(const [n,re] of EX) if(re.test(t)) out.extras.push(n);
+  return out;
+}
+
+function merge(a,b){ return Object.assign({}, a, Object.fromEntries(Object.entries(b).filter(([,v]) => v!=null && v!==''))); }
+
+/* ============ local conversation engine ============ */
+function localReply(userText){
+  const rich = parseRich(userText);
+  const base = extract(userText);
+  const d = merge(S.draft, base);
+  if(rich.rooms.length) d.explicitRooms = rich.rooms;
+  if(rich.units) d.units = rich.units;
+  if(rich.wash) d.wash = rich.wash;
+  if(rich.cct) d.cct = rich.cct;
+  if(rich.colors.length) d.colors = Array.from(new Set([...(d.colors||[]), ...rich.colors]));
+  if(rich.extras.length) d.extras = Array.from(new Set([...(d.extras||[]), ...rich.extras]));
+  if(/modern classic|كلاسيك مودرن|modern classic luxury/i.test(userText)) d.style = 'كلاسيك مودرن فاخر';
+  d.rawText = userText;
+  S.draft = d;
+  const missing = [];
+  if(!d.type) missing.push({k:'type', q:'المكان نوعه إيه؟ صالون، كافيه، مطعم، عيادة، محل، مكتب، ولا شقة؟'});
+  if(!d.area) missing.push({k:'area', q:'المساحة الكلية كام متر تقريبًا؟'});
+  if(!d.style) missing.push({k:'style', q:'الستايل اللي في دماغك إيه؟ فاخر مودرن، عصري نضيف، كلاسيك، صناعي، ولا مينيمال؟'});
+  if(!d.units && d.type==='صالون حلاقة' && !d.explicitRooms) missing.push({k:'units', q:'كام كرسي حلاقة هيكون في الصالة؟'});
+
+  if(/^\s*(اه|أيوه|ايوه|تمام|ماشي|طبعا|موافق|ينفع)\s*$/i.test(userText.trim())) d.fillApproved = true;
+  if(d.explicitRooms && d.explicitRooms.length && d.area){
+    const used = d.explicitRooms.reduce((x,r)=>x+r.area,0);
+    const rem = d.area - used;
+    if(rem > d.area*0.25 && !d.fillApproved){
+      missing.push({k:'fill', q:`الصالة والـVIP والانتظار واخدين حوالي ${arn(used)} متر من ${arn(d.area)}. الباقي ${arn(rem)} متر للاستقبال والسبا والمخزن والمطبخ والممرات — أقسّمهم بنسب قياسية (استقبال ١٠٪، سبا ٣٥٪، خدمات ٢٠٪، ممرات ٣٥٪)؟`});
+    }
+  }
+  if(missing.length){
+    return {type:'ask', text: missing[0].q + (missing.length>1? '' : '')};
+  }
+  return {type:'brief'};
+}
+
+/* ============ api layer (optional) ============ */
+async function checkAI(){
+  try{ const r = await fetch('/api/health'); const j = await r.json(); S.ai = !!j.ai; }catch(e){ S.ai = false; }
+  $('#hint').textContent = S.ai
+    ? 'متصل بجيميني فلاش — الردود بتحليل كامل.'
+    : 'المحرك المحلي شغال — لما مفتاح جيميني يتحط، الردود تبقى أذكى بنفس الشكل.';
+}
+async function apiReply(history){
+  const r = await fetch('/api/chat', {method:'POST', headers:{'content-type':'application/json'},
+    body: JSON.stringify({messages:history.map(m=>({role:m.role, text:m.text})), draft:S.draft})});
+  if(!r.ok) throw new Error('api');
+  return await r.json();
+}
+
+/* ============ rendering ============ */
+const DIM = /([0-9٠-٩][0-9٠-٩٫.,]*)\s*([×xX*])\s*([0-9٠-٩][0-9٠-٩٫.,]*)/g;
+function fmtDims(t){ return String(t).replace(DIM, m => '\u202A'+m+'\u202C'); }
+function addMsg(role, text){
+  const el = document.createElement('div');
+  el.className = 'msg ' + (role==='user' ? 'me' : 'ai');
+  el.innerHTML = `<div class="av">${role==='user'?'أنا':'N'}</div><div class="bub">${esc(fmtDims(text))}</div>`;
+  $('#thread').appendChild(el);
+  scrollDown();
+  return el;
+}
+function scrollDown(){ window.scrollTo({top:document.body.scrollHeight, behavior:'smooth'}); }
+
+function renderBriefCard(){
+  const b = S.brief;
+  const el = document.createElement('div');
+  el.className = 'msg ai';
+  el.innerHTML = `<div class="av">N</div>` + briefHTML(b, true);
+  $('#thread').appendChild(el);
+  scrollDown();
+}
+function briefHTML(b, clip){
+  if(clip) return compactHTML(b);
+  const rooms = b.rooms.map(r => `<tr><td>${esc(r.name)}</td><td style="white-space:nowrap;color:#7A5A1E">${r.area? arn(r.area)+' متر' : arn(Math.round(r.share*100))+'%'}</td><td>${esc(r.desc)}</td></tr>`).join('');
+  return `<div class="bcard">
+    <div class="bhead"><div class="t">${esc(b.title)}</div><div class="s">${esc(b.sub)}</div></div>
+    <div class="bbody ${clip?'clip':''}" id="bbody">
+      <div class="bsec"><h4>ملخص المشروع</h4><div>${esc(b.summary)}</div>
+        <div class="kv" style="margin-top:8px">${b.kv.map(([k,v])=>`<div><b>${esc(k)}</b>${esc(v)}</div>`).join('')}</div></div>
+      <div class="bsec"><h4>برنامج الأوض والمقاسات</h4>
+        <table><thead><tr><th>الفراغ</th><th>المساحة</th><th>الوظيفة</th></tr></thead><tbody>${rooms}</tbody></table></div>
+      <div class="bsec"><h4>الستايل والخامات</h4><div>${esc(b.style.line)}</div>
+        <table style="margin-top:6px"><tbody>
+          <tr><th style="width:24%">الأرضيات</th><td>${esc(b.style.floor)}</td></tr>
+          <tr><th>الحوائط</th><td>${esc(b.style.wall)}</td></tr>
+          <tr><th>الأسقف</th><td>${esc(b.style.ceiling)}</td></tr>
+          <tr><th>التفاصيل</th><td>${esc(b.style.accent)}</td></tr>
+        </tbody></table></div>
+      <div class="bsec"><h4>الإضاءة</h4><div>${esc(b.cct||CCT)}</div>
+        <ul class="clean"><li>إضاءة عامة موزعة بمسافات متساوية</li><li>إضاءة مهام فوق نقاط العمل</li><li>إضاءة مخفية لتحديد الأسقف</li><li>CRI ٩٠+ في مناطق المرايات والعرض</li></ul></div>
+      <div class="bsec"><h4>لقطات الرندر المطلوبة</h4><ul class="clean">${b.shots.map(s=>`<li>${esc(s)}</li>`).join('')}</ul></div>
+      <div class="bsec"><h4>المهام قبل الرندر</h4><ul class="clean">${b.tasks.map(s=>`<li>${esc(s)}</li>`).join('')}</ul></div>
+      <div class="bsec"><h4>افتراضات تحتاج تأكيد</h4><ul class="clean">${b.open.map(s=>`<li>${esc(s)}</li>`).join('')}</ul></div>
+    </div>
+    <div class="bfoot">
+      ${clip?'<button class="btn" onclick="expand(this)">افتح البريف كامل</button>':''}
+      <button class="btn gold" onclick="showPlan(this)">المخطط بالمقاسات</button>
+      <button class="btn" onclick="window.print()">طباعة / PDF</button>
+      <button class="btn" onclick="copyBrief(this)">انسخ</button>
+    </div>
+  </div>`;
+}
+function compactHTML(b){
+  return `<div class="bcard">
+    <div class="bhead"><div class="t">${esc(b.title)}</div><div class="s">${esc(b.sub)}</div></div>
+    <div class="bbody">
+      <div class="bsec"><h4>ملخص المشروع</h4><div>${esc(b.summary)}</div>
+        <div class="kv" style="margin-top:8px">${b.kv.map(([k,v])=>`<div><b>${esc(k)}</b>${esc(v)}</div>`).join('')}</div></div>
+      <div class="bsec"><h4>برنامج الأوض</h4><div style="font-size:13.5px;color:#6B6459">${b.rooms.length} فراغ — ${b.rooms.map(r=>esc(r.name)).join(' · ')}</div></div>
+    </div>
+    <div class="bfoot">
+      <button class="btn gold" onclick="expand(this)">افتح البريف كامل</button>
+      <button class="btn" onclick="showPlan(this)">المخطط بالمقاسات</button>
+      <button class="btn" onclick="window.print()">طباعة / PDF</button>
+      <button class="btn" onclick="copyBrief(this)">انسخ</button>
+    </div>
+  </div>`;
+}
+function expand(btn){
+  const card = btn.closest('.bcard');
+  const wrap = document.createElement('div');
+  wrap.innerHTML = briefHTML(S.brief, false);
+  card.replaceWith(wrap.firstElementChild);
+  scrollDown();
+}
+function _oldExpand(btn){ const card = btn.closest('.bcard'); card.querySelector('.bbody').classList.remove('clip'); btn.remove(); }
+function roomsForPlan(){
+  const b = S.brief, d = S.draft || {};
+  const ex = (d.explicitRooms || []);
+  const exByName = {};
+  ex.forEach(r => { exByName[r.name] = r; });
+  const used = ex.reduce((x, r) => x + r.area, 0);
+  const remaining = Math.max(0, (Number(d.area) || 0) - used);
+  const out = [];
+  (b.rooms || []).forEach(r => {
+    if (/ممر|مدخل/.test(r.name)) return;                 // الممرات بيولّدها المخطط نفسه
+    const fixed = exByName[r.name];
+    if (fixed) out.push({ name: r.name, area: fixed.area, w: fixed.w, d: fixed.d });
+    else if (r.area) out.push({ name: r.name, area: r.area });
+    else if (r.share && remaining) out.push({ name: r.name, area: Math.round(r.share * remaining) });
+  });
+  return { rooms: out, area: Number(d.area) || 0 };
+}
+function showPlan(btn){
+  if (btn.dataset.busy) return;
+  btn.dataset.busy = '1'; btn.textContent = 'بيتحسب…';
+  setTimeout(() => {
+    const { rooms, area } = roomsForPlan();
+    const card = btn.closest('.bcard');
+    const host = document.createElement('div');
+    host.className = 'bcard'; host.style.marginTop = '14px';
+    if (!rooms.length || typeof buildPlan !== 'function') {
+      host.innerHTML = '<div class="bbody"><div class="bsec"><h4>المخطط</h4><div>محتاج برنامج الأوض الأول — كرر الطلب بمقاسات أو مساحات.</div></div></div>';
+    } else {
+      const plan = buildPlan(rooms, { area: area || rooms.reduce((s, r) => s + r.area, 0),
+        title: 'مخطط توزيع مبدئي — ' + (S.brief.title || 'مشروع'), date: new Date().toLocaleDateString('ar-EG') });
+      const c = plan.checks;
+      host.innerHTML = '<div class="bhead"><div class="t">المخطط بالمقاسات</div>' +
+        '<div class="s">' + arn(c.count) + ' فراغ · مسطح ' + c.gross.toFixed(1) + ' م2 · ' +
+        plan.env.w.toFixed(2) + ' × ' + plan.env.h.toFixed(2) + ' م</div></div>' +
+        '<div class="bbody"><div id="planbox" style="overflow:auto;background:#fff;border:1px solid var(--line);border-radius:10px">' +
+        plan.svg.replace('<svg ', '<svg style="width:100%;height:auto;display:block" ') + '</div></div>' +
+        '<div class="bfoot"><button class="btn gold" onclick="printPlan(this)">طباعة / PDF</button>' +
+        '<button class="btn" onclick="savePlan(this)">نزّل SVG</button></div>';
+      host._plan = plan;
+    }
+    card.after(host);
+    btn.textContent = 'المخطط بالمقاسات'; delete btn.dataset.busy;
+    scrollDown();
+  }, 30);
+}
+function printPlan(btn){
+  const svg = btn.closest('.bcard').querySelector('svg');
+  const w = window.open('', '_blank');
+  w.document.write('<!doctype html><html dir="rtl"><head><meta charset="utf-8"><title>مخطط</title>' +
+    '<style>@page{size:A2;margin:0}html,body{margin:0}svg{width:100%;height:auto;display:block}</style></head><body>' +
+    svg.outerHTML + '</body></html>');
+  w.document.close(); setTimeout(() => { w.focus(); w.print(); }, 400);
+}
+function savePlan(btn){
+  const card = btn.closest('.bcard');
+  const svg = card.querySelector('svg').outerHTML;
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([svg], { type: 'image/svg+xml' }));
+  a.download = 'nexvora-plan.svg'; a.click();
+}
+function copyBrief(btn){ navigator.clipboard.writeText(briefText()).then(()=>{btn.textContent='اتنسخ ✓'; setTimeout(()=>btn.textContent='انسخ',1500);}); }
+
+function buildBrief(){
+  const d = S.draft;
+  const type = d.type || 'حاجة تانية';
+  const area = Number(d.area) || 0;
+  const units = Number(d.units) || 0;
+  const styleKey = STYLES[d.style] ? d.style : 'مش متأكد';
+  const st = STYLES[styleKey];
+  let rooms;
+  const ex = d.explicitRooms || [];
+  if(ex.length){
+    const used = ex.reduce((s,r)=>s+r.area,0);
+    const remaining = area ? Math.max(0, area-used) : 0;
+    const have = ex.map(r=>r.name).join(' ');
+    const filler = [];
+    if(!/انتظار/.test(have)) filler.push(['منطقة الانتظار',.14,'كراسي انتظار بعيد عن مسار الحركة']);
+    if(!/استقبال/.test(have)) filler.push(['الاستقبال',.09,'كاونتر واصل مع المدخل']);
+    if(d.wash && !/غسيل/.test(have)) filler.push(['وحدات الغسيل',.08, d.wash===2? 'وحدتين غسيل مع تصريف صحي' : `${arn(d.wash)} وحدات غسيل مع تصريف صحي`]);
+    if(!/مخزن/.test(have)) filler.push(['مخزن',.07,'مستلزمات التشغيل، جاف ومغلق']);
+    if(!/مطبخ|بوفيه/.test(have)) filler.push(['المطبخ/البوفيه',.08,'تحضير وبوفيه']);
+    if(!/دورة|حمام/.test(have)) filler.push(['دورة مياه',.05,'للعملاء قريب من الانتظار']);
+    const spa = (d.extras||[]).includes('سبا') || /جاكوزي|ساونا|مساج/.test(d.rawText||'');
+    if(spa){
+      if(!/جاكوزي/.test(have)) filler.push(['الجاكوزي',.10,'غرفة جاكوزي بعزل وتهوية']);
+      if(!/ساونا/.test(have)) filler.push(['الساونا',.09,'ساونا خشب وحرارية مع تهوية مستقلة']);
+      if(!/مساج/.test(have)) filler.push(['غرفة المساج',.10,'سرير مساج وممر حر حوله']);
+      if(!/تغيير/.test(have)) filler.push(['غرف تغيير الملابس',.08,'دولاب وخزانة ومرايا']);
+    }
+    filler.push(['ممرات ومدخل',.20,'حركة بين الفراغات']);
+    const ft = filler.reduce((s,f)=>s+f[1],0);
+    rooms = ex.map(r=>({name:r.name, area:r.area, share:null, desc:`المقاس ${arn(r.w)} متر عرض × ${arn(r.d)} متر عمق${r.note?' — '+r.note:''}`}))
+      .concat(filler.map(([n,f,desc])=>({name:n, share:f/ft, area: remaining? Math.round(remaining*f/ft):null, desc})));
+  } else {
+    const prog = (PROGRAMS[type] || PROGRAMS['حاجة تانية']).slice();
+    if(d.vip && !prog.some(p=>p[0].includes('VIP'))) prog.push(['غرفة VIP',.08,'عزل بصري وصوتي']);
+    const total = prog.reduce((s,p)=>s+p[1],0);
+    rooms = prog.map(([name,f,desc]) => ({name, share:f/total, area: area? Math.round(area*f/total):null, desc}));
+  }
+  const open = [];
+  if(!area) open.push('المساحة غير محددة — الجدول بالنسب لحد ما تتأكد من المخطط.');
+  if(units && area && type==='صالون حلاقة'){
+    const hall = (rooms.find(r=>r.name.includes('الصالة الرئيسية'))||{}).area || 0;
+    const per = hall/units;
+    if(per < 4.5) open.push(`عدد الكراسي (${arn(units)}) على مساحة الصالة (${arn(hall)} متر) يدي ${per.toFixed(1)} متر للكرسي — أقل من المريح (٥–٦ متر).`);
+  }
+  if(!d.budget) open.push('الميزانية لسه مش محددة — البريف مبني على مستوى تشطيب فاخر، وتتأكد قبل التسعير.');
+  open.push('المقاسات التقديرية (غير المذكورة على المخطط) محسوبة بنسب قياسية؛ النهائية تتأكد على المخطط التنفيذي.');
+  S.brief = {
+    title: `بريف تصميم — ${type}${area?` ${arn(area)} متر`:''}`,
+    sub: [styleKey, d.budget, d.levels].filter(Boolean).join(' · '),
+    summary: `مشروع ${type}${area?` بمساحة كلية حوالي ${arn(area)} متر`:''}${units?` و${arn(units)} كراسي خدمة`:''}${ex.length?`، مقسّم على ${arn(ex.length)} فراغات بمقاسات محددة`:''}، باتجاه ${styleKey}. البريف بيحوّل الطلب لبرنامج أوض بمقاسات تقديرية وخامات وإضاءة وقائمة لقطات جاهزة للتنفيذ.`,
+    kv: [['النوع',type],['المساحة', area? arn(area)+' متر':'غير محددة'],['الوحدات', units? arn(units):'غير محدد'],['الميزانية', d.budget||'غير محددة'],['الستايل', styleKey]].concat(d.colors&&d.colors.length?[['الألوان', d.colors.join(' · ')]]:[]),
+    rooms, style:{key:styleKey, ...st},
+    shots:['لقطة واسعة من المدخل','لقطة واسعة للفراغ الرئيسي من الزاوية المقابلة','تفصيل الأرضية والخامات','السقف والإضاءة من أسفل','مسقط من فوق لتوزيع الأثاث'].concat(rooms.some(r=>r.name.includes('VIP'))?['لقطة لغرفة VIP (واسعة + تفصيل)']:[]),
+    tasks:['تثبيت المخطط والمقاسات الصافية','تحديد مناسيب الأرضيات والسقف (صافي لا يقل عن ٢٫٨ م)','اعتماد الستايل والخامات في صورة واحدة','تحديد نقاط الكهرباء والصحي والتهوية قبل الجبس','مسقط توزيع أثاث معتمد قبل الرندرات'],
+    open,
+    cct: d.cct? `${d.cct} في كل الفراغات` : CCT
+  };
+  return S.brief;
+}
+function briefText(){
+  const b = S.brief, L = [b.title,'', 'ملخص: '+b.summary,'','برنامج الأوض:'];
+  b.rooms.forEach(r=>L.push(`- ${r.name}: ${r.area? arn(r.area)+' متر' : arn(Math.round(r.share*100))+'%'} — ${r.desc}`));
+  L.push('','الستايل والخامات:',`- أرضيات: ${b.style.floor}`,`- حوائط: ${b.style.wall}`,`- أسقف: ${b.style.ceiling}`,`- تفاصيل: ${b.style.accent}`);
+  L.push('','الإضاءة: '+(b.cct||CCT),'','لقطات الرندر:'); b.shots.forEach(s=>L.push('- '+s));
+  L.push('','المهام:'); b.tasks.forEach(s=>L.push('- '+s));
+  L.push('','افتراضات:'); b.open.forEach(s=>L.push('- '+s));
+  return L.join('\n');
+}
+
+/* ============ flow ============ */
+async function handleSend(){
+  const inp = $('#inp');
+  const text = inp.value.trim();
+  if(!text || S.busy) return;
+  $('#hero')?.remove();
+  inp.value=''; inp.style.height='auto';
+  S.msgs.push({role:'user', text});
+  addMsg('user', text);
+  S.busy = true; $('#send').disabled = true;
+
+  const think = addMsg('ai','…');
+  await new Promise(r=>setTimeout(r, 260));
+
+  let res;
+  try{
+    if(S.ai){ res = await apiReply(S.msgs); }
+    else { res = localReply(text); }
+  }catch(e){ res = localReply(text); }
+
+  think.remove();
+  if(res.type==='brief' && res.draft) S.draft = merge(S.draft, res.draft);
+  if(res.type==='ask'){
+    S.msgs.push({role:'assistant', text:res.text});
+    addMsg('ai', res.text);
+  } else {
+    const b = buildBrief();
+    S.msgs.push({role:'assistant', text:'جاهز — ده البريف.'});
+    addMsg('ai', 'تمام، ده البريف المبدئي. راجعه وقوللي لو عايز تغيّر أي حاجة.');
+    renderBriefCard();
+  }
+  S.busy = false; $('#send').disabled = false;
+  inp.focus();
+}
+
+$('#send').onclick = handleSend;
+$('#inp').addEventListener('keydown', e => { if(e.key==='Enter' && !e.shiftKey){ e.preventDefault(); handleSend(); } });
+$('#inp').addEventListener('input', e => { const t=e.target; t.style.height='auto'; t.style.height=Math.min(t.scrollHeight,130)+'px'; });
+document.querySelectorAll('.chip').forEach(c => c.onclick = () => { $('#inp').value = c.textContent; $('#inp').focus(); });
+
+/* attach */
+$('#attach').onclick = () => $('#file').click();
+$('#file').onchange = e => {
+  const f = e.target.files[0]; if(!f) return;
+  if(!/^image\//.test(f.type)){ alert('الملف لازم يكون صورة'); return; }
+  if(f.size > 8*1024*1024){ alert('الصورة كبيرة — خليها أقل من ٨ ميجا'); return; }
+  const r = new FileReader();
+  r.onload = () => {
+    S.plan = {dataUrl:r.result, name:f.name};
+    $('#hero')?.remove();
+    const el = addMsg('user','رفعت المخطط: '+f.name);
+    el.querySelector('.bub').insertAdjacentHTML('beforeend', `<img class="thumb" src="${r.result}" alt="المخطط">`);
+    addMsg('ai','وصل المخطط. قوللي المساحة والستايل اللي عايزه، وأنا أطلع البريف.');
+    if(S.ai) analyzePlan();
+  };
+  r.readAsDataURL(f);
+};
+async function analyzePlan(){
+  try{
+    const r = await fetch('/api/plan', {method:'POST', headers:{'content-type':'application/json'}, body:JSON.stringify({image:S.plan.dataUrl})});
+    const j = await r.json();
+    if(!r.ok) throw new Error(j.error||'فشل');
+    if(j.summary) addMsg('ai', 'قرأت المخطط: '+j.summary);
+    (j.rooms||[]).slice(0,12).forEach(rm => {
+      if(rm.name && !S.draft.type && /صالون|كافيه|مطعم|عيادة|محل|مكتب|شقة/.test(rm.name)) {}
+    });
+    if((j.rooms||[]).length){
+      S.draft.planRooms = j.rooms;
+      addMsg('ai', 'الأوض اللي شفتها: ' + j.rooms.map(x=>x.name+(x.size&&x.size!=='غير مذكور'?' ('+x.size+')':'')).join('، '));
+    }
+  }catch(e){ addMsg('ai','مش قادر أقرا المخطط دلوقتي — كمّل بالمساحة والستايل وأنا أطلع البريف.'); }
+}
+
+/* form panel */
+let pi = 0;
+const FQ = [
+  {id:'type', t:'نوع المكان؟', k:'choice', o:Object.keys(PROGRAMS)},
+  {id:'area', t:'المساحة الكلية (متر)؟', k:'number'},
+  {id:'units', t:'كام كرسي/محطة؟', k:'number'},
+  {id:'style', t:'الستايل؟', k:'choice', o:Object.keys(STYLES)},
+  {id:'budget', t:'الميزانية؟', k:'choice', o:['أقل من ٢٥٠ ألف','٢٥٠–٥٠٠ ألف','٥٠٠ ألف – ١ مليون','أكتر من مليون','لسه مش محدد']},
+  {id:'vip', t:'فيه غرفة VIP؟', k:'choice', o:['أيوه','لأ']}
+];
+$('#openform').onclick = () => { pi=0; $('#panel').classList.remove('hidden'); renderForm(); };
+$('#closeform').onclick = () => $('#panel').classList.add('hidden');
+$('#pback').onclick = () => { if(pi>0){pi--; renderForm();} };
+$('#pnext').onclick = () => {
+  if(pi < FQ.length-1){ pi++; renderForm(); }
+  else {
+    $('#panel').classList.add('hidden');
+    $('#hero')?.remove();
+    addMsg('user','الإجابات: ' + FQ.map(q=>S.draft[q.id]).filter(Boolean).join(' · '));
+    buildBrief(); addMsg('ai','تمام، ده البريف المبدئي.'); renderBriefCard();
+  }
+};
+function renderForm(){
+  const q = FQ[pi], cur = S.draft[q.id];
+  $('#pbar').style.width = Math.round(((pi+1)/FQ.length)*100)+'%';
+  let h = `<div style="font-size:12px;color:#6B6459;margin-bottom:4px">سؤال ${arn(pi+1)} من ${arn(FQ.length)}</div><h3 style="margin:0 0 10px;font-size:18px">${esc(q.t)}</h3>`;
+  if(q.k==='choice'){
+    h += `<div class="opts">` + q.o.map(o=>`<div class="opt ${cur===o?'sel':''}" data-v="${esc(o)}"><span class="tick">✓</span><span>${esc(o)}</span></div>`).join('') + `</div>`;
+  } else {
+    h += `<input type="number" id="pin" inputmode="numeric" value="${cur!=null?esc(cur):''}" placeholder="اكتب رقم">`;
+  }
+  $('#pstep').innerHTML = h;
+  $('#pstep').querySelectorAll('.opt').forEach(el => el.onclick = () => { S.draft[q.id] = el.dataset.v; renderForm(); });
+  const inp = $('#pstep').querySelector('#pin');
+  if(inp) inp.oninput = () => { S.draft[q.id] = inp.value===''? '' : Number(inp.value); };
+}
+
+/* reset */
+$('#reset').onclick = () => { if(!confirm('تبدأ محادثة جديدة؟')) return; location.reload(); };
+checkAI();
+</script>
+</body>
+</html>
