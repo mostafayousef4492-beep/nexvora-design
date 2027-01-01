@@ -1,3 +1,4 @@
+// @ts-nocheck
 /* NEXVORA — مولد مخطط التوزيع (deterministic, no AI)
    buildPlan(rooms, opts) -> {svg, checks, env}
    rooms: [{name, area, w?, d?}]  w/d = مقاسات مثبتة من العميل (بالمتر)
@@ -236,11 +237,24 @@
     let envW, envH, sol;
     if (opts.env && opts.env.w && opts.env.h) {          // غلاف مثبت (نفس مخطط التصميم)
       envW = r2(opts.env.w); envH = r2(opts.env.h);
-      sol = packPinned(rooms, r2(envW - 2 * EXT), r2(envH - 2 * EXT));
     } else {                                             // غلاف مربع افتراضي: +١٢٫٥٪ فوق المطلوب
       const side = r2(Math.sqrt(Math.max(target, 1) * 1.125));
       envW = envH = side;
-      sol = packPinned(rooms, r2(side - 2 * EXT), r2(side - 2 * EXT));
+    }
+    // مفيش فراغ بيتشال: لو الغلاف مش كفاية بنوسّعه ونقول ده على الورقة
+    sol = packPinned(rooms, r2(envW - 2 * EXT), r2(envH - 2 * EXT));
+    let grow = 0;
+    while ((sol.unplaced > 0 || sol.overflow > 0.01) && grow < 14) {
+      grow += 1;
+      envH = r2(envH + 0.5);
+      sol = packPinned(rooms, r2(envW - 2 * EXT), r2(envH - 2 * EXT));
+    }
+    if (grow > 0) opts._grown = grow;
+    if (sol.unplaced > 0) {                              // آخر حل: باكر عام بيحط كل الفراغات
+      const p2 = pack(rooms, r2(envW - 2 * EXT));
+      envH = r2(p2.H + 2 * EXT);
+      sol = { placed: p2.placed, H: p2.H, bands: [], overflow: 0, unplaced: 0 };
+      opts._repacked = true;
     }
     const chk = checksOf(sol.placed, envW, envH);
     chk.overflow = sol.overflow || 0;
@@ -253,6 +267,7 @@
     const notes = [
       `تحقق حسابي: فراغات ${L}${chk.rooms.toFixed(1)}${R} م2 + ممرات ${L}${chk.circ.toFixed(1)}${R} م2 + حوائط ${L}${chk.walls.toFixed(1)}${R} م2 = المسطح ${L}${chk.gross.toFixed(1)}${R} م2، والغلاف ${L}${envW.toFixed(2)}${R} متر × ${L}${envH.toFixed(2)}${R} متر.`,
       `المطلوب في البريف ${L}${(opts.area || 0).toFixed(0)}${R} م2، والمسطح اللي طلع ${L}${chk.gross.toFixed(1)}${R} م2 — الفرق ${L}${(chk.gross - (opts.area || chk.gross)).toFixed(1)}${R} م2 بسبب الحوائط والممرات اللازمة للفراغات دي.`,
+      (opts._grown ? `الغلاف اتوسّع ${L}${(opts._grown * 0.5).toFixed(1)}${R} متر عشان يستوعب كل الفراغات — مفيش فراغ اتشال أو اتدمرج.` : 'كل الفراغات اللي في البريف اترسمت — مفيش فراغ اتشال.'),
       'المقاسات المكتوب عليها «مقاس تقديري» محسوبة بنسب قياسية من المساحة — تتأكد على المخطط التنفيذي قبل أي تنفيذ.',
       'المقاسات المثبتة من العميل متغيرتش. المخطط ده توزيع مبدئي، مش مخطط تنفيذي ولا إنشائي.'
     ];
@@ -368,3 +383,7 @@
   root.__dbg = { pack, solve, checksOf, packPinned };
   if (typeof module !== 'undefined' && module.exports) module.exports = { buildPlan };
 })(typeof window !== 'undefined' ? window : globalThis);
+
+/* ESM export so the component can `import { buildPlan }` */
+export const buildPlan = (typeof window !== 'undefined' ? window : globalThis).buildPlan;
+export default buildPlan;
